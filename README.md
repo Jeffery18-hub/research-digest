@@ -72,7 +72,31 @@ npm run preview
 | `SITE` | `https://<user>.github.io` | `https://research.example.com` |
 | `BASE` | `/research-digest` | `/` |
 
-不设则用代码里的默认值。启用方式：Settings → Pages → Source 选 **GitHub Actions**。
+不设则用代码里的默认值。
+
+### 当前部署方式（手动）
+
+创建仓库时的 GitHub token 没有 `workflow` scope，`.github/workflows/` 推不上去，
+所以现在走 **gh-pages 分支** 部署，Pages 源 = `gh-pages` 分支：
+
+```bash
+./scripts/deploy.sh      # 泄漏检查 → 构建 → 推 gh-pages
+```
+
+### 启用自动部署
+
+补上 scope 后即可切回 GitHub Actions 自动部署：
+
+```bash
+gh auth refresh -s workflow          # 会开浏览器授权
+git rm --cached -r .github 2>/dev/null; true
+sed -i '' '/.github\/workflows/d' .gitignore
+git add .github/workflows/deploy.yml .gitignore
+git commit -m "启用 Actions 自动部署" && git push
+```
+
+然后 Settings → Pages → Source 改选 **GitHub Actions**。
+`.github/workflows/deploy.yml` 已经写好并保留在本地工作区。
 
 ### 让 VPS 在抓完当天内容后自动触发部署
 
