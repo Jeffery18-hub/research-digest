@@ -5,18 +5,20 @@ import { glob } from 'astro/loaders';
 // 不要手改 src/content/ 下的文件——每次导出会整目录重建，手改会被覆盖，
 // 而且绕过了私库侧的脱敏。
 
-// 投行播客逐字稿的中英对照全文（站点主内容）
-const transcripts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/transcripts' }),
+// 四家投行公开内容（文章 + 播客逐字稿）的中英对照全文
+const insights = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string(),                        // 中文标题
+    title_en: z.string(),                     // 英文原标题
     bank: z.string(),
+    kind: z.enum(['article', 'podcast']),
     date: z.coerce.date(),
     source_url: z.string().url(),
   }),
 });
 
-// 播客 / 长文笔记
+// 其他渠道的播客笔记 / 长文摘要
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
@@ -28,4 +30,4 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { transcripts, notes };
+export const collections = { insights, notes };

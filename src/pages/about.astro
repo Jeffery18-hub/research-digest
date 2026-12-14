@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const items = await getCollection('transcripts');
+const items = await getCollection('insights');
 const notes = await getCollection('notes');
 const banks = [...new Set(items.map((r) => r.data.bank))].sort();
 const dates = items.map((r) => r.data.date.valueOf());
@@ -21,23 +21,26 @@ const span = dates.length
     <div class="prose">
       <h2>这是什么</h2>
       <p>
-        投行公开播客的<strong>中英对照逐字稿全文</strong>——不是摘要，是整集内容逐段对照。
-        目前收录 {items.length} 集（{span}），另有播客笔记 {notes.length} 篇。
+        四家投行公开内容的<strong>中英对照全文</strong>——不是摘要，是文章与播客逐字稿的
+        整篇逐段对照。目前收录 {items.length} 篇（{span}），另有其他渠道的播客笔记 {notes.length} 篇。
       </p>
 
       <h2>内容来源</h2>
       <p>
-        抓取自 {banks.join('、')} 官网公开发布的播客栏目（Thoughts on the Market）。
-        这些是各机构面向公众发布的内容，<strong>不是</strong>需要订阅的机构研报。
-        每集页面顶部都有原文链接，可直接回到官网收听或阅读英文原稿。
+        抓取自 {banks.join('、')} 官网公开发布的 Insights / Ideas 文章栏目与播客栏目
+        （如 Morgan Stanley 的 Thoughts on the Market，页面自带文字转录稿）。
+        这些是各机构面向公众发布的内容，<strong>不是</strong>需要订阅的机构研报
+        （Marquee / Matrix / Research Portal 等付费层不在范围内）。
+        每篇页面顶部都有原文链接，可直接回到官网阅读或收听。
       </p>
 
       <h2>怎么读</h2>
       <ul>
         <li>默认<strong>左英右中</strong>逐段对照；窄屏自动改为上下堆叠</li>
         <li>顶部可切换<strong>只看中文</strong>或 <strong>EN only</strong></li>
-        <li>首页搜索框支持中英文全文检索，可跨所有集数搜</li>
-        <li>浏览器「打印 → 存为 PDF」可导出单集的双栏对照 PDF</li>
+        <li>首页可按<strong>机构</strong>与<strong>类型（文章／播客）</strong>筛选</li>
+        <li>首页搜索框支持中英文全文检索，跨所有篇目</li>
+        <li>浏览器「打印 → 存为 PDF」可导出单篇的双栏对照 PDF</li>
       </ul>
 
       <h2>翻译说明</h2>
@@ -60,7 +63,7 @@ const span = dates.length
 
       <h2>更新方式</h2>
       <p>
-        抓取任务每日运行，新播客逐字稿经翻译后推送到站点仓库，
+        抓取任务每日运行，新文章与播客逐字稿经翻译后推送到站点仓库，
         由 GitHub Actions 自动构建部署。已翻译的段落有缓存，不会重复翻译。
       </p>
     </div>

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const items = (await getCollection('transcripts')).sort(
+const items = (await getCollection('insights')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 const banks = [...new Set(items.map((r) => r.data.bank))].sort();
@@ -11,67 +11,84 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 const span = items.length
   ? `${fmt(items[items.length - 1].data.date)} — ${fmt(items[0].data.date)}`
   : '';
+const nPod = items.filter((r) => r.data.kind === 'podcast').length;
+const nArt = items.length - nPod;
 ---
 
-<Base title="Research Digest · 投行播客中英对照全文" noindex={true}>
-  <h1 class="page-title">投行播客 · 中英对照全文</h1>
+<Base title="Research Digest · 投行公开研究中英对照全文" noindex={true}>
+  <h1 class="page-title">投行公开研究 · 中英对照全文</h1>
   <p class="lede">
-    Morgan Stanley《Thoughts on the Market》等投行公开播客的<strong>逐字稿全文</strong>，
-    左英文原文、右中文对照，可切换只看一种语言。共 {items.length} 集（{span}）。
+    Goldman Sachs、J.P. Morgan、Morgan Stanley、UBS 四家公开发布的<strong>文章与播客逐字稿全文</strong>，
+    左英文原文、右中文对照，可切换只看一种语言。
+    共 {items.length} 篇（文章 {nArt} · 播客 {nPod}），{span}。
   </p>
 
   <div class="notice">
     非官方中文对照译本，仅供个人学习交流；未经原机构授权，不得转载、再分发或用于商业用途。
-    原文版权归原机构所有，每集均附原文链接。
+    原文版权归原机构所有，每篇均附原文链接。
   </div>
 
   <div id="search"></div>
 
-  {banks.length > 1 && (
-    <div class="filters" role="group" aria-label="按机构筛选">
-      <button class="chip" type="button" data-bank="all" aria-pressed="true">
-        全部 {items.length}
+  <div class="filters" role="group" aria-label="按机构筛选">
+    <button class="chip" type="button" data-bank="all" aria-pressed="true">
+      全部 {items.length}
+    </button>
+    {banks.map((b) => (
+      <button class="chip" type="button" data-bank={b} aria-pressed="false">
+        {b} {items.filter((r) => r.data.bank === b).length}
       </button>
-      {banks.map((b) => (
-        <button class="chip" type="button" data-bank={b} aria-pressed="false">
-          {b} {items.filter((r) => r.data.bank === b).length}
-        </button>
-      ))}
-    </div>
-  )}
+    ))}
+  </div>
 
-  {items.length === 0 ? (
-    <p class="empty">还没有内容。</p>
-  ) : (
-    <ul class="list" id="list">
-      {items.map((r) => (
-        <li class="item" data-bank={r.data.bank}>
-          <h2><a href={`${base}/transcripts/${r.id}`}>{r.data.title}</a></h2>
-          <div class="meta">
-            <span class="bank">{r.data.bank}</span>
-            <time datetime={fmt(r.data.date)}>{fmt(r.data.date)}</time>
-          </div>
-        </li>
-      ))}
-    </ul>
-  )}
-  <p class="empty" id="empty" hidden>该机构下暂无内容。</p>
+  <div class="filters" role="group" aria-label="按类型筛选">
+    <button class="chip" type="button" data-kind="all" aria-pressed="true">不分类型</button>
+    <button class="chip" type="button" data-kind="article" aria-pressed="false">文章 {nArt}</button>
+    <button class="chip" type="button" data-kind="podcast" aria-pressed="false">播客 {nPod}</button>
+  </div>
+
+  <ul class="list" id="list">
+    {items.map((r) => (
+      <li class="item" data-bank={r.data.bank} data-kind={r.data.kind}>
+        <h2>
+          <a href={`${base}/insights/${r.id}`}>{r.data.title}</a>
+          <span class="en">{r.data.title_en}</span>
+        </h2>
+        <div class="meta">
+          <span class="bank">{r.data.bank}</span>
+          <span class="kind">{r.data.kind === 'podcast' ? '播客' : '文章'}</span>
+          <time datetime={fmt(r.data.date)}>{fmt(r.data.date)}</time>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="empty" id="empty" hidden>当前筛选下没有内容。</p>
 
   <script is:inline>
-    const chips = document.querySelectorAll('.chip[data-bank]');
-    const rows = document.querySelectorAll('#list .item');
+    const rows = [...document.querySelectorAll('#list .item')];
     const empty = document.getElementById('empty');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const pick = chip.dataset.bank;
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        let shown = 0;
-        rows.forEach((li) => {
-          const hit = pick === 'all' || li.dataset.bank === pick;
-          li.hidden = !hit;
-          if (hit) shown++;
+    const pick = { bank: 'all', kind: 'all' };
+
+    function apply() {
+      let shown = 0;
+      rows.forEach((li) => {
+        const hit =
+          (pick.bank === 'all' || li.dataset.bank === pick.bank) &&
+          (pick.kind === 'all' || li.dataset.kind === pick.kind);
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+
+    ['bank', 'kind'].forEach((dim) => {
+      const chips = document.querySelectorAll(`.chip[data-${dim}]`);
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          pick[dim] = chip.dataset[dim];
+          chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          apply();
         });
-        empty.hidden = shown > 0;
       });
     });
   </script>

@@ -14,8 +14,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // 全文对照区不进 sitemap：未授权原文不应被搜索引擎收录
-      filter: (page) => !page.includes('/transcripts/'),
+      // 对照全文不进 sitemap：未授权原文不应被搜索引擎收录
+      filter: (page) => !page.includes('/insights/'),
     }),
   ],
   markdown: {
