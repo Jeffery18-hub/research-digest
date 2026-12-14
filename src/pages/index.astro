@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const items = (await getCollection('transcripts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const banks = [...new Set(items.map((r) => r.data.bank))].sort();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const span = items.length
+  ? `${fmt(items[items.length - 1].data.date)} — ${fmt(items[0].data.date)}`
+  : '';
+---
+
+<Base title="Research Digest · 投行播客中英对照全文" noindex={true}>
+  <h1 class="page-title">投行播客 · 中英对照全文</h1>
+  <p class="lede">
+    Morgan Stanley《Thoughts on the Market》等投行公开播客的<strong>逐字稿全文</strong>，
+    左英文原文、右中文对照，可切换只看一种语言。共 {items.length} 集（{span}）。
+  </p>
+
+  <div class="notice">
+    非官方中文对照译本，仅供个人学习交流；未经原机构授权，不得转载、再分发或用于商业用途。
+    原文版权归原机构所有，每集均附原文链接。
+  </div>
+
+  <div id="search"></div>
+
+  {banks.length > 1 && (
+    <div class="filters" role="group" aria-label="按机构筛选">
+      <button class="chip" type="button" data-bank="all" aria-pressed="true">
+        全部 {items.length}
+      </button>
+      {banks.map((b) => (
+        <button class="chip" type="button" data-bank={b} aria-pressed="false">
+          {b} {items.filter((r) => r.data.bank === b).length}
+        </button>
+      ))}
+    </div>
+  )}
+
+  {items.length === 0 ? (
+    <p class="empty">还没有内容。</p>
+  ) : (
+    <ul class="list" id="list">
+      {items.map((r) => (
+        <li class="item" data-bank={r.data.bank}>
+          <h2><a href={`${base}/transcripts/${r.id}`}>{r.data.title}</a></h2>
+          <div class="meta">
+            <span class="bank">{r.data.bank}</span>
+            <time datetime={fmt(r.data.date)}>{fmt(r.data.date)}</time>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="empty" id="empty" hidden>该机构下暂无内容。</p>
+
+  <script is:inline>
+    const chips = document.querySelectorAll('.chip[data-bank]');
+    const rows = document.querySelectorAll('#list .item');
+    const empty = document.getElementById('empty');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const pick = chip.dataset.bank;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        let shown = 0;
+        rows.forEach((li) => {
+          const hit = pick === 'all' || li.dataset.bank === pick;
+          li.hidden = !hit;
+          if (hit) shown++;
+        });
+        empty.hidden = shown > 0;
+      });
+    });
+  </script>
+
+  {/* Pagefind 的产物在 astro build 之后生成，dev 模式下不存在，故容错加载 */}
+  <link rel="stylesheet" href={`${base}/pagefind/pagefind-ui.css`} onerror="this.remove()" />
+  <script is:inline define:vars={{ base }}>
+    import(`${base}/pagefind/pagefind-ui.js`)
+      .then(() => {
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '全文搜索（中英文均可）',
+            clear_search: '清除',
+            load_more: '加载更多',
+            search_label: '搜索本站',
+            zero_results: '没有找到 [SEARCH_TERM] 的结果',
+            many_results: '找到 [COUNT] 条 [SEARCH_TERM] 的结果',
+            one_result: '找到 1 条 [SEARCH_TERM] 的结果',
+          },
+        });
+      })
+      .catch(() => {
+        document.getElementById('search').innerHTML =
+          '<p style="color:var(--text-faint);font-size:13px">搜索索引在 build 后生成，dev 模式不可用。</p>';
+      });
+  </script>
+</Base>

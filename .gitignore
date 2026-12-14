@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+_review/
+.DS_Store
+*.log
+.env
+.env.*
+
+# 需要 workflow scope 才能推送；见 README「启用自动部署」
+.github/workflows/

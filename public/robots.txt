@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /$
+Allow: /about
+
+# 中英对照全文为未授权的机构原文衍生内容，不允许收录
+Disallow: /transcripts/
+Disallow: /research-digest/transcripts/

@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('transcripts');
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const fmt = (x: Date) => x.toISOString().slice(0, 10);
+---
+
+{/* 未授权的原文中译对照：不进搜索引擎、不进 sitemap、不进站内搜索 */}
+<Base title={`${d.title} · 中英对照`} noindex={true}>
+  <article class="article">
+    <h1>{d.title}</h1>
+    <div class="meta">
+      <span class="bank">{d.bank}</span>
+      <time datetime={fmt(d.date)}>{fmt(d.date)}</time>
+      <span>Thoughts on the Market</span>
+    </div>
+    <a class="src-link" href={d.source_url} target="_blank" rel="noopener noreferrer">
+      收听 / 阅读原文 ↗
+    </a>
+    <div class="rule"></div>
+
+    <div class="notice">
+      非官方中文对照译本，仅供个人学习交流；未经原机构授权，不得转载、再分发或用于商业用途。
+      原文版权归原机构所有，<strong>关键数字与表述请以英文原文为准</strong>。
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="语言显示">
+      <button class="chip" type="button" data-lang="both" aria-pressed="true">中英对照</button>
+      <button class="chip" type="button" data-lang="zh" aria-pressed="false">只看中文</button>
+      <button class="chip" type="button" data-lang="en" aria-pressed="false">EN only</button>
+    </div>
+
+    <div class="prose transcript" id="prose" data-pagefind-body>
+      <Content />
+    </div>
+  </article>
+
+  <script is:inline>
+    const prose = document.getElementById('prose');
+
+    // 生成器写出的结构是严格交替的：
+    //   <p><strong>说话人</strong></p>  <blockquote>英文</blockquote>  <p>中文…</p>
+    // 这里把每个 blockquote 和它后面的中文段落合成一个左右对照的 .pair。
+    const kids = [...prose.children];
+    let i = 0;
+    while (i < kids.length) {
+      const el = kids[i];
+      if (el.tagName !== 'BLOCKQUOTE') {
+        i++;
+        continue;
+      }
+      const zh = [];
+      let j = i + 1;
+      while (j < kids.length) {
+        const nxt = kids[j];
+        if (nxt.tagName === 'BLOCKQUOTE') break;
+        // 下一位说话人的标题，停
+        if (nxt.tagName === 'P' && nxt.firstElementChild?.tagName === 'STRONG') break;
+        if (nxt.tagName === 'HR') break;
+        zh.push(nxt);
+        j++;
+      }
+
+      const pair = document.createElement('div');
+      pair.className = 'pair';
+      const enCell = document.createElement('div');
+      enCell.className = 'cell en';
+      const zhCell = document.createElement('div');
+      zhCell.className = 'cell zh';
+
+      el.replaceWith(pair);
+      enCell.appendChild(el);
+      zh.forEach((n) => zhCell.appendChild(n));
+      pair.append(enCell, zhCell);
+
+      i = j;
+    }
+
+    const btns = document.querySelectorAll('.lang-switch .chip');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pick = btn.dataset.lang;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        prose.dataset.show = pick;
+      });
+    });
+  </script>
+</Base>

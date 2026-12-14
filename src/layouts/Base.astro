@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { href: `${base}/`, label: '播客全文' },
+  { href: `${base}/notes`, label: '播客笔记' },
+  { href: `${base}/about`, label: '关于' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    {/* 在样式加载前定主题，避免刷新时闪白 */}
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={`${base}/`}>Research Digest</a>
+        <nav class="nav">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={here === n.href.replace(/\/$/, '') ? 'page' : undefined}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>
+          本站为各机构<strong>公开</strong>播客逐字稿的非官方中英对照译本，仅供个人学习交流，
+          每集均附原文链接；版权归原机构所有，不构成投资建议。
+        </p>
+        <p>Morgan Stanley · Thoughts on the Market</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = el.dataset.theme
+          ? el.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', el.dataset.theme);
+      });
+    </script>
+  </body>
+</html>
