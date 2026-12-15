@@ -7,5 +7,6 @@ _review/
 .env
 .env.*
 
-# 需要 workflow scope 才能推送；见 README「启用自动部署」
+
+# 本机凭据无 workflow scope；由 SSH 环境（VPS）推送
 .github/workflows/
