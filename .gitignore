@@ -8,5 +8,3 @@ _review/
 .env.*
 
 
-# 本机凭据无 workflow scope；由 SSH 环境（VPS）推送
-.github/workflows/

@@ -1,0 +1,59 @@
+name: Build & Deploy
+
+# 由 update-site.sh 安装进公开站点仓库的 .github/workflows/deploy.yml。
+# 发布目标是 gh-pages 分支（Pages 源保持 = gh-pages），这样手动的
+# scripts/deploy.sh 与本 workflow 走同一条发布路径，不需要切换 Pages 源。
+
+on:
+  push:
+    branches: [main]
+  # VPS 推完内容后也可用 repository_dispatch 显式触发
+  repository_dispatch:
+    types: [content-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 同时只跑一次发布，新的推送取消进行中的旧构建
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # 兜底闸门：公开仓库里只要出现持仓/假设痕迹就中断发布。
+      # 正常情况下私库的 export.py 已拦掉，这里防的是手改或脚本回退。
+      - name: Leak check
+        run: node scripts/leak-check.mjs
+
+      - name: Build
+        run: npm run build
+        env:
+          SITE: ${{ vars.SITE || 'https://jeffery18-hub.github.io' }}
+          BASE: ${{ vars.BASE || '/research-digest' }}
+
+      - name: Publish to gh-pages
+        run: |
+          touch dist/.nojekyll
+          cd dist
+          git init -q
+          git checkout -qb gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push -qf \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            gh-pages
