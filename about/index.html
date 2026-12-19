@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>关于 · Research Digest</title><meta name="description" content="本站的内容来源、翻译方式与版权立场。"><link rel="sitemap" href="/research-digest/sitemap-index.xml"><script>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      })();
+    </script><link rel="stylesheet" href="/research-digest/_astro/about.BeIZ50yj.css"></head> <body> <header class="site-head"> <div class="wrap"> <a class="brand" href="/research-digest/">Research Digest</a> <nav class="nav"> <a href="/research-digest/"> 投行原文 </a><a href="/research-digest/notes"> 播客笔记 </a><a href="/research-digest/about" aria-current="page"> 关于 </a> </nav> <button class="theme-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐</button> </div> </header> <main class="wrap">  <article class="article"> <h1>关于本站</h1> <div class="rule"></div> <div class="prose"> <h2>这是什么</h2> <p>
+四家投行公开内容的<strong>中英对照全文</strong>——不是摘要，是文章与播客逐字稿的
+        整篇逐段对照。目前收录 218 篇（2026-06-11 — 2026-12-18），另有其他渠道的播客笔记 2 篇。
+</p> <h2>内容来源</h2> <p>
+抓取自 Goldman Sachs、J.P. Morgan、Morgan Stanley、UBS 官网公开发布的 Insights / Ideas 文章栏目与播客栏目
+        （如 Morgan Stanley 的 Thoughts on the Market，页面自带文字转录稿）。
+        这些是各机构面向公众发布的内容，<strong>不是</strong>需要订阅的机构研报
+        （Marquee / Matrix / Research Portal 等付费层不在范围内）。
+        每篇页面顶部都有原文链接，可直接回到官网阅读或收听。
+</p> <h2>怎么读</h2> <ul> <li>默认<strong>左英右中</strong>逐段对照；窄屏自动改为上下堆叠</li> <li>顶部可切换<strong>只看中文</strong>或 <strong>EN only</strong></li> <li>首页可按<strong>机构</strong>与<strong>类型（文章／播客）</strong>筛选</li> <li>首页搜索框支持中英文全文检索，跨所有篇目</li> <li>浏览器「打印 → 存为 PDF」可导出单篇的双栏对照 PDF</li> </ul> <h2>翻译说明</h2> <p>
+译文由大模型逐段翻译后成稿，要求忠实原文、不做增删与总结；公司名与人名保留英文，
+        数字、百分比、股票代码原样保留。<strong>译文仅供参考，以英文原文为准</strong>——
+        遇到关键数字或表述，请点开原文链接核对。
+</p> <h2>版权与免责</h2> <p>
+本站译本为<strong>非官方</strong>中文对照，仅供个人学习交流使用；未经原机构授权，
+        不得转载、再分发或用于商业用途。原文版权归原机构所有。
+        如权利人认为本站内容不妥，请通过仓库 issue 提出，会立即下架。
+</p> <p>
+本站不构成投资建议。机构观点仅代表该机构在特定时点的判断，
+        请注意区分「它说」与「事实如此」。
+</p> <h2>更新方式</h2> <p>
+抓取任务每日运行，新文章与播客逐字稿经翻译后推送到站点仓库，
+        由 GitHub Actions 自动构建部署。已翻译的段落有缓存，不会重复翻译。
+</p> </div> </article>  </main> <footer class="site-foot"> <div class="wrap"> <p>
+本站为四家投行<strong>公开</strong>文章与播客逐字稿的非官方中英对照译本，仅供个人学习交流，
+          每篇均附原文链接；版权归原机构所有，不构成投资建议。
+</p> <p>Goldman Sachs · J.P. Morgan · Morgan Stanley · UBS</p> </div> </footer> <script>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = el.dataset.theme
+          ? el.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', el.dataset.theme);
+      });
+    </script> </body> </html>
