@@ -2,18 +2,20 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
-const notes = (await getCollection('notes')).sort((a, b) => {
-  const av = a.data.date?.valueOf() ?? 0;
-  const bv = b.data.date?.valueOf() ?? 0;
-  return bv - av;
-});
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<Base title="播客笔记 · Research Digest" description="播客与长文的摘要、提炼与要点整理。">
+<Base title="播客笔记 · Research Digest" noindex={true}>
   <h1 class="page-title">播客笔记</h1>
-  <p class="lede">播客与长文的摘要、提炼与要点整理。共 {notes.length} 篇。</p>
+  <p class="lede">
+    播客与长访谈的<strong>要点提炼</strong>——不是逐字稿。一集动辄半小时到一小时，
+    全文读不动，这里只留核心观点与值得记的部分。英文播客译成中文，中文播客直接提炼。
+    共 {notes.length} 篇。
+  </p>
 
   {notes.length === 0 ? (
     <p class="empty">还没有内容。</p>
@@ -23,11 +25,13 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
         <li class="item">
           <h2>
             <a href={`${base}/notes/${n.id}`}>{n.data.title}</a>
-            {n.data.title_en && <span class="en">{n.data.title_en}</span>}
+            {n.data.title_original && <span class="en">{n.data.title_original}</span>}
           </h2>
           <div class="meta">
-            {n.data.date && <time datetime={fmt(n.data.date)}>{fmt(n.data.date)}</time>}
-            {n.data.tags.length > 0 && <span>{n.data.tags.join(' · ')}</span>}
+            <span class="bank">{n.data.show}</span>
+            {n.data.lang === 'en' && <span class="kind">译自英文</span>}
+            <time datetime={fmt(n.data.date)}>{fmt(n.data.date)}</time>
+            {n.data.guests.length > 0 && <span>{n.data.guests.join('、')}</span>}
           </div>
         </li>
       ))}

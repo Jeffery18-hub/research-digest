@@ -22,7 +22,7 @@ const span = dates.length
       <h2>这是什么</h2>
       <p>
         四家投行公开内容的<strong>中英对照全文</strong>——不是摘要，是文章与播客逐字稿的
-        整篇逐段对照。目前收录 {items.length} 篇（{span}），另有其他渠道的播客笔记 {notes.length} 篇。
+        整篇逐段对照。目前收录 {items.length} 篇（{span}）。
       </p>
 
       <h2>内容来源</h2>
@@ -32,6 +32,13 @@ const span = dates.length
         这些是各机构面向公众发布的内容，<strong>不是</strong>需要订阅的机构研报
         （Marquee / Matrix / Research Portal 等付费层不在范围内）。
         每篇页面顶部都有原文链接，可直接回到官网阅读或收听。
+      </p>
+
+      <h2>播客笔记</h2>
+      <p>
+        另一个栏目是播客与长访谈的<strong>要点提炼</strong>（目前 {notes.length} 篇）。
+        播客一集动辄半小时到一小时，全文对照读不动，所以那边只留核心观点与值得记的部分：
+        <strong>英文播客译成中文、中文播客直接提炼，都不做段落级中英对照</strong>。
       </p>
 
       <h2>怎么读</h2>

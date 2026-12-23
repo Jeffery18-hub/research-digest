@@ -18,14 +18,19 @@ const insights = defineCollection({
   }),
 });
 
-// 其他渠道的播客笔记 / 长文摘要
+// 播客笔记：中文提炼稿。英文播客译成中文，中文播客直接用——
+// 两种都不做段落级中英对照（播客太长，要的是要点提炼）。
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
   schema: z.object({
     title: z.string(),
-    title_en: z.string().optional(),
-    date: z.coerce.date().optional(),
-    source_url: z.string().url().optional(),
+    title_original: z.string().optional(),   // 原标题（英文播客）
+    show: z.string(),                        // 节目名
+    date: z.coerce.date(),
+    lang: z.enum(['en', 'zh']),              // 播客原始语言
+    guests: z.array(z.string()).default([]),
+    duration: z.string().optional(),
+    source_url: z.string().url(),
     tags: z.array(z.string()).default([]),
   }),
 });

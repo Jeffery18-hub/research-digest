@@ -13,28 +13,37 @@ const d = entry.data;
 const fmt = (x: Date) => x.toISOString().slice(0, 10);
 ---
 
-<Base title={`${d.title} · 播客笔记`} description={d.title_en ?? d.title}>
+<Base title={`${d.title} · 播客笔记`} noindex={true}>
   <article class="article">
     <h1>
       {d.title}
-      {d.title_en && <span class="en">{d.title_en}</span>}
+      {d.title_original && <span class="en">{d.title_original}</span>}
     </h1>
     <div class="meta">
-      {d.date && <time datetime={fmt(d.date)}>{fmt(d.date)}</time>}
-      {d.tags.length > 0 && <span>{d.tags.join(' · ')}</span>}
+      <span class="bank">{d.show}</span>
+      {d.lang === 'en' && <span class="kind">译自英文</span>}
+      <time datetime={fmt(d.date)}>{fmt(d.date)}</time>
+      {d.duration && <span>{d.duration}</span>}
+      {d.guests.length > 0 && <span>嘉宾：{d.guests.join('、')}</span>}
     </div>
-    {d.source_url && (
-      <a class="src-link" href={d.source_url} target="_blank" rel="noopener noreferrer">
-        原始出处 ↗
-      </a>
-    )}
+    <a class="src-link" href={d.source_url} target="_blank" rel="noopener noreferrer">
+      收听原播客 ↗
+    </a>
     <div class="rule"></div>
+
+    <div class="notice">
+      本文是<strong>要点提炼</strong>，不是逐字稿，也不是原文翻译——为可读性做了删减与重组。
+      嘉宾观点仅代表其本人，<strong>请区分「他说」与「事实如此」</strong>；
+      引用前请回原播客核对。
+    </div>
+
     <div class="prose" data-pagefind-body>
       <Content />
     </div>
   </article>
 
   <script is:inline>
+    // 宽表格自己横向滚动，页面本身永不横向滚动
     document.querySelectorAll('.prose table').forEach((t) => {
       const box = document.createElement('div');
       box.className = 'table-wrap';
