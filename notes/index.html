@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>播客笔记 · Research Digest</title><meta name="robots" content="noindex, nofollow"><link rel="sitemap" href="/research-digest/sitemap-index.xml"><script>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      })();
+    </script><link rel="stylesheet" href="/research-digest/_astro/about.BeIZ50yj.css"></head> <body> <header class="site-head"> <div class="wrap"> <a class="brand" href="/research-digest/">Research Digest</a> <nav class="nav"> <a href="/research-digest/"> 投行原文 </a><a href="/research-digest/notes" aria-current="page"> 播客笔记 </a><a href="/research-digest/about"> 关于 </a> </nav> <button class="theme-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐</button> </div> </header> <main class="wrap">  <h1 class="page-title">播客笔记</h1> <p class="lede">
+播客与长访谈的<strong>要点提炼</strong>——不是逐字稿。一集动辄半小时到一小时，
+    全文读不动，这里只留核心观点与值得记的部分。英文播客译成中文，中文播客直接提炼。
+    共 0 篇。
+</p> <p class="empty">还没有内容。</p> </main> <footer class="site-foot"> <div class="wrap"> <p>
+本站为四家投行<strong>公开</strong>文章与播客逐字稿的非官方中英对照译本，仅供个人学习交流，
+          每篇均附原文链接；版权归原机构所有，不构成投资建议。
+</p> <p>Goldman Sachs · J.P. Morgan · Morgan Stanley · UBS</p> </div> </footer> <script>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = el.dataset.theme
+          ? el.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', el.dataset.theme);
+      });
+    </script> </body> </html>

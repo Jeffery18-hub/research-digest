@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>“增长恐慌”下如何投资 · 中英对照</title><meta name="robots" content="noindex, nofollow"><link rel="sitemap" href="/research-digest/sitemap-index.xml"><script>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      })();
+    </script><link rel="stylesheet" href="/research-digest/_astro/about.BeIZ50yj.css"></head> <body> <header class="site-head"> <div class="wrap"> <a class="brand" href="/research-digest/">Research Digest</a> <nav class="nav"> <a href="/research-digest/"> 投行原文 </a><a href="/research-digest/notes"> 播客笔记 </a><a href="/research-digest/about"> 关于 </a> </nav> <button class="theme-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐</button> </div> </header> <main class="wrap"> <article class="article"><h1>“增长恐慌”下如何投资<span class="en">How to Invest During a “Growth Scare”</span></h1><div class="meta"><span class="bank">Morgan Stanley</span><span class="kind">文章</span><time datetime="2026-12-23">2026-12-23</time></div><a class="src-link" href="https://www.morganstanley.com/ideas/economic-slowdown-growth-scare-2025" target="_blank" rel="noopener noreferrer">
+阅读 / 收听原文 ↗
+</a><div class="rule"></div><div class="notice">
+非官方中文对照译本，仅供个人学习交流；未经原机构授权，不得转载、再分发或用于商业用途。
+      原文版权归原机构所有，<strong>关键数字与表述请以英文原文为准</strong>。
+</div><div class="lang-switch" role="group" aria-label="语言显示"><button class="chip" type="button" data-lang="both" aria-pressed="true">中英对照</button><button class="chip" type="button" data-lang="zh" aria-pressed="false">只看中文</button><button class="chip" type="button" data-lang="en" aria-pressed="false">EN only</button></div><div class="prose transcript" id="prose" data-pagefind-body><blockquote>
+<p>It’s hard to believe 2025 is only two months old, given how much has changed. Since the start of the year, many investors have toned down their longstanding optimism as the Federal Reserve signals patience in cutting rates, while investors consider whether new competitors in artificial intelligence could undermine the dominance of U.S. tech companies that drove so much of the 2024 gains in U.S. equities.</p>
+<p>On top of these developments, a recent spate of weak economic data and falling consumer confidence, alongside rising policy uncertainty, have sparked a “growth scare” in financial markets. Consider:</p>
+<p>The Citi Economic Surprise Index, which tracks the gap between expectations and reality of economic performance, has plummeted to its lowest level since September 2024, indicating data are coming in well below economists’ expectations.</p>
+<p>The Purchasing Managers’ Index (PMI) of activity in the U.S. services sector fell into contraction for the first time in more than two years.</p>
+<p>Consumer sentiment has weakened, measured by both the University of Michigan Index and the Conference Board Survey, amid growing concerns over inflation and the economy.</p>
+<p>January existing home sales fell month-over-month, the first decline since September 2024.</p>
+<p>The Conference Board’s index of leading economic indicators dipped below forecasts.</p>
+</blockquote>
+<p>随着对可持续投资的需求增加，声称将环境、社会和治理（ESG）数据纳入投资流程的基金数量自2014年以来已增至五倍以上。1</p>
+<p>有这么多选择可供挑选，投资者必须衡量一家资产管理公司在做决策时对环境或社会问题的重视程度。摩根士丹利的两款工具可以帮上忙。</p>
+<blockquote>
+<p>Amid this downbeat data, the 10-year Treasury yield—a key indicator of investor sentiment about the economy’s future health—has fallen below 4.3%, from about 4.8% in mid-January.</p>
+<p>All told, real gross domestic product (GDP) for the first quarter of 2025 could easily slow from last quarter’s reading of 2.3%.</p>
+<p>More Challenges Ahead?</p>
+<p>The recent economic data don’t necessarily signal a departure from an economic “soft landing,” in which growth gradually slows and inflation recedes. However, these readings are occurring against a backdrop in which three other variables may pose further challenges for investors.</p>
+</blockquote>
+<p>借助 Impact Signal 了解一项投资的影响力</p>
+<h3 id="投资者考量">投资者考量</h3>
+<p><em>Considerations for Investors</em></p>
+<blockquote>
+<p>Given these dynamics, the current growth scare may persist for a while, and investors are perhaps right to be cautious. To be sure, Morgan Stanley’s Global Investment Committee does not think the fundamental foundation for earnings in 2025 has changed yet, but risks are increasing.</p>
+<p>Investors should consider the importance of staying at maximum levels of diversification by asset class, sector and geography.</p>
+<p>In U.S. equities, avoid the market-cap-weighted benchmark equity index in favor of its equal-weighted counterpart or active management.</p>
+<p>Consider adding hedge funds for uncorrelated and more stable potential returns, along with investment-grade credit, high-quality municipal bonds, real assets like gold and residential real estate, and select opportunistic private investments.</p>
+<p>This article is based on Lisa Shalett’s Global Investment Committee Weekly report from March 3, 2025, “Vibe Shift.” Ask your Morgan Stanley Financial Advisor for a copy. Listen to the audiocast based on this report.</p>
+</blockquote>
+<p>彰显对多元、公平与包容的承诺</p></div></article><script>
+    const prose = document.getElementById('prose');
+
+    // 生成器写出的结构是严格交替的：
+    //   [<h3>小标题</h3><p><em>EN heading</em></p>]
+    //   [<p><strong>说话人</strong></p>]
+    //   <blockquote>英文</blockquote>  <p>中文…</p>
+    // 这里把每个 blockquote 和它后面的中文段落合成一个左右对照的 .pair。
+    const isBreak = (el) =>
+      el.tagName === 'BLOCKQUOTE' ||
+      el.tagName === 'HR' ||
+      /^H[1-6]$/.test(el.tagName) ||
+      (el.tagName === 'P' && el.firstElementChild?.tagName === 'STRONG') ||
+      (el.tagName === 'P' && el.firstElementChild?.tagName === 'EM');
+
+    const kids = [...prose.children];
+    let i = 0;
+    while (i < kids.length) {
+      if (kids[i].tagName !== 'BLOCKQUOTE') {
+        i++;
+        continue;
+      }
+      const en = kids[i];
+      const zh = [];
+      let j = i + 1;
+      while (j < kids.length && !isBreak(kids[j])) {
+        zh.push(kids[j]);
+        j++;
+      }
+
+      const pair = document.createElement('div');
+      pair.className = 'pair';
+      const enCell = document.createElement('div');
+      enCell.className = 'cell en';
+      const zhCell = document.createElement('div');
+      zhCell.className = 'cell zh';
+
+      en.replaceWith(pair);
+      enCell.appendChild(en);
+      zh.forEach((n) => zhCell.appendChild(n));
+      pair.append(enCell, zhCell);
+
+      i = j;
+    }
+
+    const btns = document.querySelectorAll('.lang-switch .chip');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        prose.dataset.show = btn.dataset.lang;
+      });
+    });
+  </script> </main> <footer class="site-foot"> <div class="wrap"> <p>
+本站为四家投行<strong>公开</strong>文章与播客逐字稿的非官方中英对照译本，仅供个人学习交流，
+          每篇均附原文链接；版权归原机构所有，不构成投资建议。
+</p> <p>Goldman Sachs · J.P. Morgan · Morgan Stanley · UBS</p> </div> </footer> <script>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = el.dataset.theme
+          ? el.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', el.dataset.theme);
+      });
+    </script> </body> </html>

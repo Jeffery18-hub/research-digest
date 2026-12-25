@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美联储举措能否提振全球信贷？ · 中英对照</title><meta name="robots" content="noindex, nofollow"><link rel="sitemap" href="/research-digest/sitemap-index.xml"><script>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      })();
+    </script><link rel="stylesheet" href="/research-digest/_astro/about.BeIZ50yj.css"></head> <body> <header class="site-head"> <div class="wrap"> <a class="brand" href="/research-digest/">Research Digest</a> <nav class="nav"> <a href="/research-digest/"> 投行原文 </a><a href="/research-digest/notes"> 播客笔记 </a><a href="/research-digest/about"> 关于 </a> </nav> <button class="theme-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐</button> </div> </header> <main class="wrap"> <article class="article"><h1>美联储举措能否提振全球信贷？<span class="en">Can the Fed’s Move Boost Global Credit?</span></h1><div class="meta"><span class="bank">Morgan Stanley</span><span class="kind">播客逐字稿</span><time datetime="2026-12-01">2026-12-01</time></div><a class="src-link" href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/fed-rate-cut-sep-2025-global-credit-andrew-sheets" target="_blank" rel="noopener noreferrer">
+阅读 / 收听原文 ↗
+</a><div class="rule"></div><div class="notice">
+非官方中文对照译本，仅供个人学习交流；未经原机构授权，不得转载、再分发或用于商业用途。
+      原文版权归原机构所有，<strong>关键数字与表述请以英文原文为准</strong>。
+</div><div class="lang-switch" role="group" aria-label="语言显示"><button class="chip" type="button" data-lang="both" aria-pressed="true">中英对照</button><button class="chip" type="button" data-lang="zh" aria-pressed="false">只看中文</button><button class="chip" type="button" data-lang="en" aria-pressed="false">EN only</button></div><div class="prose transcript" id="prose" data-pagefind-body><p><strong>Andrew Sheets</strong></p>
+<blockquote>
+<p>Welcome to Thoughts on the Market. I’m Andrew Sheets, Head of Corporate Credit Research at Morgan Stanley.</p>
+<p>Today – a Fed that looks willing to let the economy run hot, and why this could help the case for credit overseas.</p>
+<p>It’s Friday, September 19th at 2pm in London.</p>
+<p>Earlier this week, the Federal Reserve lowered its target rate by a quarter of a percent, and signaled more cuts are on the way. Yet as my colleagues Michael Gapen and Matt Hornbach discussed on this program yesterday, this story is far from straightforward. The Fed is lowering interest rates to support the economy despite currently low unemployment and elevated inflation.</p>
+<p>The justification for this in the Fed’s view is a risk that the job market may be set to weaken going forward. And so, it’s better to err on the side of providing more support now; even if that support raises the chances that inflation could stay somewhat higher for somewhat longer. Indeed, the Fed’s own economic projections bear out this willingness to err on the side of letting the economy run a bit hot. Relative to where they were previously, the Fed’s latest assessment sees future economic growth higher, inflation higher, and unemployment lower. And yet, in spite of all this, they also see themselves lowering interest rates faster.</p>
+</blockquote>
+<p>欢迎收听《Thoughts on the Market》。我是摩根士丹利美国主题策略师 Michelle Weaver。</p>
+<blockquote>
+<p>If the labor market is really set to weaken – and soon – the Fed’s shift to provide more near-term support is going to be more than justified. But if growth holds up, well, just think of the backdrop. At present, we have bank loan growth accelerating, inflation that’s elevated, government borrowing that’s large, stock valuations near 30-year highs, and credit spreads near 30-year lows. And now the Fed’s going to lower interest rates in quick succession? That seems like a recipe for things to heat up pretty quickly.</p>
+<p>It’s also notable that the Fed’s strategy is not necessarily shared by its cross-Atlantic peers. Both the United Kingdom and the Euro area also face slowing labor markets and above target inflation. But their central banks are proceeding a lot more cautiously and are keeping rates on hold, at least for the time being.</p>
+<p>A Fed that’s more tolerant of inflation is bad for the U.S. dollar in our view, and my colleagues expect it to weaken substantially against the euro, the pound, and the yen over the next 12 months. And for credit, an asset that likes moderation, a U.S. economy increasingly poised between scenarios that look either too hot or too cold is problematic.</p>
+<p>So, just maybe we can put the two together. What if a U.S. investor simply buys a European bond?</p>
+</blockquote>
+<p>我是摩根士丹利美国多行业分析师 Chris Snyder。</p>
+<blockquote>
+<p>The European market would seem less inclined to these greater risks of conditions being too hot or too cold. It gives exposure to currencies backed by central banks that are proceeding more cautiously when faced with inflation. With roughly 3 percent yields on European investment grade bonds, and Morgan Stanley’s forecast that the euro will rise about 7 percent versus the dollar over the next year, this seemingly sleeping market has a chance to produce dollar equivalent returns of close to 10 percent.</p>
+<p>For U.S. investors, just make sure to keep the currency exposure unhedged.</p>
+<p>Thank you as always for listening. If you find Thoughts to the Market useful, let us know by leaving a review wherever you listen. And also tell a friend or colleague about us today.</p>
+</blockquote>
+<p>我是摩根士丹利具身智能策略师 Adam Jonas。</p></div></article><script>
+    const prose = document.getElementById('prose');
+
+    // 生成器写出的结构是严格交替的：
+    //   [<h3>小标题</h3><p><em>EN heading</em></p>]
+    //   [<p><strong>说话人</strong></p>]
+    //   <blockquote>英文</blockquote>  <p>中文…</p>
+    // 这里把每个 blockquote 和它后面的中文段落合成一个左右对照的 .pair。
+    const isBreak = (el) =>
+      el.tagName === 'BLOCKQUOTE' ||
+      el.tagName === 'HR' ||
+      /^H[1-6]$/.test(el.tagName) ||
+      (el.tagName === 'P' && el.firstElementChild?.tagName === 'STRONG') ||
+      (el.tagName === 'P' && el.firstElementChild?.tagName === 'EM');
+
+    const kids = [...prose.children];
+    let i = 0;
+    while (i < kids.length) {
+      if (kids[i].tagName !== 'BLOCKQUOTE') {
+        i++;
+        continue;
+      }
+      const en = kids[i];
+      const zh = [];
+      let j = i + 1;
+      while (j < kids.length && !isBreak(kids[j])) {
+        zh.push(kids[j]);
+        j++;
+      }
+
+      const pair = document.createElement('div');
+      pair.className = 'pair';
+      const enCell = document.createElement('div');
+      enCell.className = 'cell en';
+      const zhCell = document.createElement('div');
+      zhCell.className = 'cell zh';
+
+      en.replaceWith(pair);
+      enCell.appendChild(en);
+      zh.forEach((n) => zhCell.appendChild(n));
+      pair.append(enCell, zhCell);
+
+      i = j;
+    }
+
+    const btns = document.querySelectorAll('.lang-switch .chip');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        prose.dataset.show = btn.dataset.lang;
+      });
+    });
+  </script> </main> <footer class="site-foot"> <div class="wrap"> <p>
+本站为四家投行<strong>公开</strong>文章与播客逐字稿的非官方中英对照译本，仅供个人学习交流，
+          每篇均附原文链接；版权归原机构所有，不构成投资建议。
+</p> <p>Goldman Sachs · J.P. Morgan · Morgan Stanley · UBS</p> </div> </footer> <script>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = el.dataset.theme
+          ? el.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', el.dataset.theme);
+      });
+    </script> </body> </html>
